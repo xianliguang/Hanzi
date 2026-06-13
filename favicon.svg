@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="字迹">
+  <rect width="64" height="64" rx="10" fill="#fffefd"/>
+  <path d="M8 8h48v48H8z" fill="none" stroke="#202326" stroke-width="2"/>
+  <path d="M8 8l48 48M56 8L8 56M8 32h48M32 8v48" stroke="#b43c32" stroke-width="1.5" stroke-dasharray="4 4" opacity=".45"/>
+  <text x="32" y="43" text-anchor="middle" fill="#b43c32" font-family="KaiTi, STKaiti, serif" font-size="35" font-weight="700">永</text>
+</svg>

@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="字迹是免费的在线汉字笔顺查询工具，输入一个汉字即可查看标准笔顺动画、逐笔拆解、书写进度和动画速度控制。"
+    >
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#176f67">
+    <meta name="application-name" content="字迹">
+    <meta name="apple-mobile-web-app-title" content="字迹">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="zh_CN">
+    <meta property="og:site_name" content="字迹">
+    <meta property="og:title" content="汉字笔顺查询 - 在线笔顺动画与逐笔拆解 | 字迹">
+    <meta
+      property="og:description"
+      content="输入一个汉字，在线查看标准笔顺动画、米字格演示和逐笔书写方向。"
+    >
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="汉字笔顺查询 - 在线笔顺动画与逐笔拆解 | 字迹">
+    <meta
+      name="twitter:description"
+      content="输入一个汉字，在线查看标准笔顺动画、米字格演示和逐笔书写方向。"
+    >
+    <title>汉字笔顺查询 - 在线笔顺动画与逐笔拆解 | 字迹</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="manifest" href="site.webmanifest">
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+    <link rel="dns-prefetch" href="//cdn.jsdelivr.net">
+    <link rel="stylesheet" href="styles.css">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "字迹",
+        "alternateName": "汉字笔顺查询",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "zh-CN",
+        "description": "免费的在线汉字笔顺查询工具，支持标准笔顺动画、逐笔拆解、米字格演示和动画速度控制。",
+        "isAccessibleForFree": true,
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "CNY"
+        },
+        "featureList": [
+          "汉字笔顺动画",
+          "逐笔拆解",
+          "米字格书写演示",
+          "动画速度调节",
+          "常用简体与繁体汉字笔顺数据"
+        ],
+        "audience": {
+          "@type": "EducationalAudience",
+          "educationalRole": "student"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main class="site-main">
+      <section class="stroke-view" aria-labelledby="strokePageTitle" aria-describedby="strokePageDescription">
+        <header class="stroke-header">
+          <div>
+            <h1 id="strokePageTitle">看清每一笔，写好一个字</h1>
+            <p class="hero-copy" id="strokePageDescription">
+              在线查询汉字标准笔顺，查看米字格动画、逐笔拆解和书写方向，适合识字、练字与课堂演示。
+            </p>
+          </div>
+
+          <form class="character-search" id="characterForm" novalidate>
+            <label class="sr-only" for="characterInput">输入一个汉字</label>
+            <div class="character-input-wrap">
+              <i data-lucide="search" aria-hidden="true"></i>
+              <input
+                id="characterInput"
+                type="text"
+                inputmode="text"
+                autocomplete="off"
+                maxlength="24"
+                placeholder="输入一个汉字"
+                value="永"
+              >
+            </div>
+            <button class="primary-button" id="characterSubmit" type="submit">
+              <i data-lucide="sparkles" aria-hidden="true"></i>
+              演示笔顺
+            </button>
+          </form>
+          <p class="input-message" id="inputMessage" role="status" aria-live="polite"></p>
+        </header>
+
+        <div class="stroke-workspace">
+          <section class="writer-panel" aria-label="汉字笔顺演示">
+            <div class="writer-meta">
+              <div class="character-identity">
+                <span class="current-character" id="currentCharacter">永</span>
+                <div>
+                  <p>当前汉字</p>
+                  <strong id="strokeCount">正在加载</strong>
+                </div>
+              </div>
+              <div class="stroke-progress" aria-live="polite">
+                <span>书写进度</span>
+                <strong id="strokeProgress">0 / 0</strong>
+              </div>
+            </div>
+
+            <div class="writer-stage-wrap">
+              <div class="writer-stage" id="writerStage">
+                <div class="rice-grid" aria-hidden="true">
+                  <span class="grid-line grid-horizontal"></span>
+                  <span class="grid-line grid-vertical"></span>
+                  <span class="grid-line grid-diagonal-a"></span>
+                  <span class="grid-line grid-diagonal-b"></span>
+                </div>
+                <div class="writer-target" id="writerTarget"></div>
+                <div class="writer-loading" id="writerLoading" aria-live="polite">
+                  <span class="loading-mark" aria-hidden="true"></span>
+                  正在读取笔顺
+                </div>
+              </div>
+            </div>
+
+            <div class="playback-controls" aria-label="动画控制">
+              <div class="transport-buttons stroke-transport">
+                <button
+                  class="icon-button"
+                  id="previousStrokeButton"
+                  type="button"
+                  title="上一笔"
+                  aria-label="播放上一笔"
+                  disabled
+                >
+                  <i data-lucide="skip-back" aria-hidden="true"></i>
+                </button>
+                <button
+                  class="play-button"
+                  id="strokePlayButton"
+                  type="button"
+                  title="播放"
+                  aria-label="播放笔顺动画"
+                  disabled
+                >
+                  <i class="play-state-icon" data-lucide="play" aria-hidden="true"></i>
+                  <i class="pause-state-icon is-hidden" data-lucide="pause" aria-hidden="true"></i>
+                </button>
+                <button
+                  class="icon-button"
+                  id="nextStrokeButton"
+                  type="button"
+                  title="下一笔"
+                  aria-label="播放下一笔"
+                  disabled
+                >
+                  <i data-lucide="skip-forward" aria-hidden="true"></i>
+                </button>
+                <button
+                  class="icon-button"
+                  id="replayStrokeButton"
+                  type="button"
+                  title="重新播放"
+                  aria-label="重新播放完整笔顺"
+                  disabled
+                >
+                  <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+                </button>
+              </div>
+
+              <label class="speed-control" for="strokeSpeed">
+                <span>
+                  <i data-lucide="gauge" aria-hidden="true"></i>
+                  动画速度
+                </span>
+                <input id="strokeSpeed" type="range" min="0.5" max="3" step="0.25" value="1.5">
+                <output id="strokeSpeedValue" for="strokeSpeed">1.5x</output>
+              </label>
+            </div>
+          </section>
+
+          <aside class="learning-panel">
+            <div class="learning-heading">
+              <div>
+                <p class="kicker">Stroke by Stroke</p>
+                <h2>逐笔拆解</h2>
+              </div>
+              <span id="sequenceCount">0 笔</span>
+            </div>
+            <p class="sequence-hint">点击任意一笔，在米字格中单独查看它的书写方向。</p>
+            <div class="stroke-sequence" id="strokeSequence" aria-label="笔画顺序"></div>
+          </aside>
+        </div>
+
+        <footer class="coverage-note">
+          <i data-lucide="database" aria-hidden="true"></i>
+          <span>笔顺数据覆盖约 9,000 个常用简体与繁体汉字；未收录的生僻字不会推测笔顺。</span>
+        </footer>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.3/dist/hanzi-writer.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script src="stroke-order.js"></script>
+  </body>
+</html>

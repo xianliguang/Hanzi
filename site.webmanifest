@@ -1,0 +1,18 @@
+{
+  "name": "字迹 - 汉字笔顺查询",
+  "short_name": "字迹",
+  "description": "在线汉字笔顺查询工具，支持标准笔顺动画、逐笔拆解和米字格演示。",
+  "lang": "zh-CN",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#edf0eb",
+  "theme_color": "#176f67",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
